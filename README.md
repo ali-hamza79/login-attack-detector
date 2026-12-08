@@ -8,7 +8,12 @@ This command-line project demonstrates a few simple ways to summarize those
 patterns and flag activity for further investigation. It is an educational
 detector, not a replacement for a production security monitoring system.
 
-**Team:** Individual project by [ali-hamza79](https://github.com/ali-hamza79).
+**Team:**
+
+- Ali Hamza ([GitHub](https://github.com/ali-hamza79))
+- Muhammad Yasir Khan
+- Muhammad Abdullah Khan
+- Hussnain
 
 ## Detection rules
 
