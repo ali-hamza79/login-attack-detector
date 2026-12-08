@@ -1,0 +1,30 @@
+Login Attack Detector - Design Notes
+
+Purpose
+-------
+Read a plain-text login log and report three suspicious patterns:
+
+1. Brute force: at least five failures for one user within 60 seconds.
+2. Password spraying: at least four distinct users fail from one IP.
+3. Success after failures: at least three failures for one user within
+   60 seconds before a successful login.
+
+Input
+-----
+Each non-empty row has five whitespace-separated fields:
+date time status user ip
+
+Status must be FAILED or SUCCESS. Time must be a valid 24-hour HH:MM:SS value.
+Malformed rows are skipped and counted. Empty rows are ignored.
+
+Reporting and limitations
+-------------------------
+Alerts are created when a threshold is reached and are not updated for later
+matching events. Alert counts are therefore lower bounds, phrased as "at least".
+
+The detectors compare time of day, not the date field. The design assumes one
+date per log file; rows from different dates with similar times may otherwise be
+treated as close together. Comparing the date as well as time is a stretch goal.
+
+The program has fixed event and alert capacity limits. These are intended for a
+small teaching/demo project rather than large production logs.

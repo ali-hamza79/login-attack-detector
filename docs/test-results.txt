@@ -1,0 +1,28 @@
+Login Attack Detector - Test Results
+
+Build
+-----
+Command:
+g++ -std=c++11 src/main.cpp src/parser.cpp src/detectors.cpp src/report.cpp -o detector.exe
+Result: passed.
+
+Runs
+----
+- data/sample-log.txt: passed; 40 events read, 0 bad lines skipped, 3 alerts.
+  The alert details showed "At least 3", "At least 5", and "At least 4".
+- data/bad-lines-log.txt: passed; 3 events read, 2 malformed lines skipped,
+  0 alerts.
+- data/empty-log.txt: passed; 0 events read, 0 bad lines skipped, 0 alerts.
+- data/sample-log.txt near-miss account: passed; four failures for near_miss
+  did not reach the five-failure brute-force threshold and raised no alert for
+  that account.
+- No command-line argument: passed; printed "Usage: detector <log-file>" and
+  exited with status 1.
+- Six failed logins for one user in a 60-second interval: passed; the report
+  stated "At least 5 failed logins", confirming the count is presented as a
+  lower bound after the threshold is first reached.
+- Missing input file: passed; printed an explicit open error and exited with
+  status 1.
+
+The sample log was cleaned so the main demo has no malformed rows. The
+malformed-row demo remains in data/bad-lines-log.txt.
