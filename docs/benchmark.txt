@@ -1,0 +1,25 @@
+Login Attack Detector - Benchmark
+
+Machine model: HP ProBook 445 14 inch G11 Notebook PC
+Processor: AMD Ryzen 5 7535U with Radeon Graphics
+Memory: 15.3 GB
+Compiler: g++.exe (Rev4, Built by MSYS2 project) 16.2.0
+
+Build command:
+g++ -std=c++17 -Wall -Wextra -Wpedantic src/main.cpp src/advice.cpp src/detectors.cpp src/output.cpp src/parser.cpp src/report.cpp src/settings.cpp src/timeutil.cpp -o detector.exe
+
+Generated with:
+generateLog.exe --count N data/big/log-N.txt
+
+The 1000-line, 10000-line and 100000-line files used a fixed random seed.
+Each run was measured three times in Windows PowerShell with Measure-Command.
+The middle (median) value is listed.
+
+Lines | Run 1 seconds | Run 2 seconds | Run 3 seconds | Median seconds
+--- | ---: | ---: | ---: | ---:
+1000 | 0.083599 | 0.076343 | 0.058310 | 0.076343
+10000 | 0.578253 | 0.582370 | 0.626778 | 0.582370
+100000 | 4.616706 | 4.666894 | 4.817953 | 4.666894
+
+The 100000-line runs produced the alert-limit warning and suppressed alerts
+after 1000 alerts were reached.

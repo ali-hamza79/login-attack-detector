@@ -19,12 +19,26 @@ Malformed rows are skipped and counted. Empty rows are ignored.
 
 Reporting and limitations
 -------------------------
+The detectors use real timestamps.
+
+Time zones are ignored. All times are treated as one clock. Traditional
+syslog lines have no year, so the --year option supplies it. A log that crosses
+New Year can assign the wrong year on one side of the change.
+
+Only SSH password and public-key login lines are recognized. Other services
+and other log formats are ignored.
+
 Alerts are created when a threshold is reached and are not updated for later
 matching events. Alert counts are therefore lower bounds, phrased as "at least".
 
-The detectors compare time of day, not the date field. The design assumes one
-date per log file; rows from different dates with similar times may otherwise be
-treated as close together. Comparing the date as well as time is a stretch goal.
+Alerts are capped at 1000. When the cap is reached a warning is printed and
+remaining alerts are suppressed.
 
-The program has fixed event and alert capacity limits. These are intended for a
-small teaching/demo project rather than large production logs.
+An allowlisted IP is skipped completely, so a real attack from that address
+would be hidden.
+
+Many users behind one shared address, such as an office or campus, can look
+like password spraying. Slow attacks spread over a long time can stay under
+the configured time windows.
+
+All testing used fake logs created for this project. No real logs were used.

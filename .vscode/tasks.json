@@ -1,0 +1,122 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Login Attack Detector",
+			"type": "shell",
+			"command": "g++",
+			"args": [
+				"-std=c++17",
+				"-Wall",
+				"-Wextra",
+				"-Wpedantic",
+				"src/main.cpp",
+				"src/parser.cpp",
+				"src/detectors.cpp",
+				"src/report.cpp",
+				"src/timeutil.cpp",
+				"src/advice.cpp",
+				"src/output.cpp",
+				"src/settings.cpp",
+				"-o",
+				"detector.exe"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Build Login Detector Tests",
+			"type": "shell",
+			"command": "g++",
+			"args": [
+				"-std=c++17",
+				"-Wall",
+				"-Wextra",
+				"-Wpedantic",
+				"-I",
+				"src",
+				"src/parser.cpp",
+				"src/detectors.cpp",
+				"src/report.cpp",
+				"src/timeutil.cpp",
+				"src/advice.cpp",
+				"src/output.cpp",
+				"src/settings.cpp",
+				"tests/runTests.cpp",
+				"-o",
+				"run-tests.exe"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Run Login Detector Tests",
+			"type": "shell",
+			"command": "${workspaceFolder}\\run-tests.exe",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build Login Log Generator",
+			"type": "shell",
+			"command": "g++",
+			"args": [
+				"-std=c++17",
+				"-Wall",
+				"-Wextra",
+				"-Wpedantic",
+				"tools/generateLog.cpp",
+				"-o",
+				"generateLog.exe"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Run Login Detector Sample Log",
+			"type": "process",
+			"command": "${workspaceFolder}\\detector.exe",
+			"args": [
+				"data/sample-log.txt"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Login Detector Empty Log",
+			"type": "process",
+			"command": "${workspaceFolder}\\detector.exe",
+			"args": [
+				"data/empty-log.txt"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Login Detector Bad Lines",
+			"type": "process",
+			"command": "${workspaceFolder}\\detector.exe",
+			"args": [
+				"data/bad-lines-log.txt"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Login Detector SSH Sample",
+			"type": "process",
+			"command": "${workspaceFolder}\\detector.exe",
+			"args": [
+				"data/sshd-sample.log",
+				"--year",
+				"2026"
+			],
+			"problemMatcher": []
+		}
+	]
+}

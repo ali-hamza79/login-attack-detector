@@ -3,11 +3,49 @@ Login Attack Detector - Test Results
 Build
 -----
 Command:
-g++ -std=c++11 src/main.cpp src/parser.cpp src/detectors.cpp src/report.cpp -o detector.exe
-Result: passed.
+g++ -std=c++17 -Wall -Wextra -Wpedantic src/main.cpp src/parser.cpp src/detectors.cpp src/report.cpp src/timeutil.cpp src/advice.cpp src/output.cpp src/settings.cpp -o detector.exe
+Verified in VS Code: build completed successfully with no warnings or errors.
+
+Test build command:
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Isrc src/parser.cpp src/detectors.cpp src/report.cpp src/timeutil.cpp src/advice.cpp src/output.cpp src/settings.cpp tests/runTests.cpp -o run-tests.exe
+
+Test run command:
+run-tests.exe
+
+Verified in VS Code: 47 passed, 0 failed.
+
+Latest individual checks in VS Code
+-----------------------------------
+- data/sample-log.txt: 40 events read.
+- data/empty-log.txt: 0 events read, 0 bad lines skipped, 0 alerts.
+- data/bad-lines-log.txt: 3 events read, 2 bad lines skipped, 0 alerts.
+- Unit tests: 47 passed, 0 failed.
+
+Windows verification
+--------------------
+- data/sshd-sample.log --year 2026: 34 events read, 10 ignored lines, 4
+  alerts; Possible Compromise was CRITICAL and appeared first.
+- data/empty-log.txt: 0 events, 0 bad lines, 0 alerts.
+- data/bad-lines-log.txt: 3 events, 2 bad lines skipped, 0 alerts.
+- No argument: usage printed and exit code 1.
+- Missing file: clear open error and exit code 1.
+- Unknown option: clear usage/error and exit code 1.
+- --html without a value: clear error and exit code 1.
+- --year 1800: clear range error and exit code 1.
+- Bad settings: text, out-of-range and unknown setting cases each returned
+  exit code 1 with a clear error.
+- Allowlist on 198.51.100.20: 5 events skipped in the sample log.
+- Evil username: terminal text replaced the control character with '?' and kept
+  <b>x</b> visible as text. evil.html escaped the tags as &lt;b&gt; and
+  &lt;/b&gt;, so they did not become HTML elements.
+- Random bytes: 1000 lines, 128 random bytes each, were processed without a
+  crash; 1000 lines were counted as bad.
+- Sanitizers: not run on Windows. GitHub Actions runs the Linux sanitizer build.
 
 Runs
 ----
+The following details were recorded earlier; these scenarios were not all
+rerun during the latest verification.
 - data/sample-log.txt: passed; 40 events read, 0 bad lines skipped, 3 alerts.
   The alert details showed "At least 3", "At least 5", and "At least 4".
 - data/bad-lines-log.txt: passed; 3 events read, 2 malformed lines skipped,

@@ -2,3 +2,5 @@ detector
 detector.exe
 report.txt
 *.o
+*.exe
+data/big/
